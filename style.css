@@ -1,0 +1,137 @@
+:root {
+  --hearth: #120e0c;
+  --char: #1c1512;
+  --char-2: #261d19;
+  --ember: #ff7a3d;
+  --ember-lo: #ff5a1f;
+  --gold: #ffc46b;
+  --ash: #f1e6dc;
+  --smoke: #b3a294;
+  --line: #3a2c25;
+  --display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--hearth);
+  color: var(--ash);
+  font: 400 1.0625rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--gold); text-underline-offset: 0.2em; }
+a:hover { color: var(--ash); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+.prose { max-width: 68ch; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ash); text-decoration: none; font: 700 1.2rem var(--display); }
+.brand img { width: 32px; height: 32px; }
+.bar nav { display: flex; gap: 1.5rem; font-size: 0.95rem; }
+.bar nav a { color: var(--smoke); text-decoration: none; }
+.bar nav a:hover { color: var(--ash); }
+
+/* ---------- hero: the hearth ---------- */
+.hero { position: relative; overflow: hidden; padding: clamp(4rem, 10vw, 8rem) 0 clamp(5rem, 12vw, 10rem); isolation: isolate; }
+.hero::before {
+  content: '';
+  position: absolute; inset: auto -10% -25% -10%; height: 80%;
+  background:
+    radial-gradient(45% 55% at 50% 100%, rgba(255, 196, 107, 0.6), transparent 70%),
+    radial-gradient(75% 85% at 50% 100%, rgba(255, 90, 31, 0.5), transparent 75%);
+  transform-origin: 50% 100%;
+  z-index: -1;
+  animation: flicker 5s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% { opacity: 0.85; transform: scaleY(1); }
+  40% { opacity: 1; transform: scaleY(1.04); }
+  70% { opacity: 0.9; transform: scaleY(0.98); }
+  100% { opacity: 1; transform: scaleY(1.02); }
+}
+.hero h1 {
+  margin: 0;
+  font: 800 clamp(3.5rem, 13vw, 10.5rem)/0.88 var(--display);
+  font-variation-settings: 'wdth' 85;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, var(--ash) 35%, var(--gold) 75%, var(--ember));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p.lede { max-width: 34ch; margin: 1.75rem 0 2.25rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.45; color: var(--ash); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.95rem 1.6rem; border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold), var(--ember) 60%, var(--ember-lo));
+  color: #2a1307; font: 700 1.05rem var(--body); text-decoration: none;
+  box-shadow: 0 10px 40px -10px rgba(255, 106, 40, 0.8);
+}
+.btn:hover { color: #2a1307; filter: brightness(1.08); }
+.btn svg { width: 20px; height: 20px; }
+.note { color: var(--smoke); font-size: 0.95rem; }
+
+/* ---------- games ---------- */
+section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+h2 { margin: 0 0 0.5rem; font: 700 clamp(2rem, 4.5vw, 3rem)/1.05 var(--display); letter-spacing: -0.02em; }
+h3 { margin: 0; font: 700 clamp(1.9rem, 4vw, 2.75rem)/1 var(--display); letter-spacing: -0.02em; }
+.section-intro { color: var(--smoke); margin: 0 0 3rem; max-width: 60ch; }
+
+.game { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.game:first-of-type { border-top: 0; padding-top: 0; }
+.game-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.cover { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--char); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px var(--accent); }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.tagline { margin: 0.5rem 0 1rem; color: var(--accent-text); font-weight: 600; }
+.game p { margin: 0 0 1rem; }
+.price-row { display: flex; align-items: baseline; gap: 1rem; margin-top: 1.5rem; }
+.price { font: 700 2rem var(--display); }
+.price-row span { color: var(--smoke); font-size: 0.95rem; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.5rem; }
+.shots img { border-radius: 8px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; box-shadow: 0 0 0 1px var(--line); }
+.lifepath { --accent: #5b8def; --accent-text: #9ab8ff; }
+.notewave { --accent: #4fd8ff; --accent-text: #8fe6ff; }
+
+/* ---------- how it works (a real sequence) ---------- */
+.how { background: var(--char); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1rem;
+  border-radius: 50%; border: 1px solid var(--ember); color: var(--gold); font: 700 1.1rem var(--display);
+}
+.steps strong { display: block; margin-bottom: 0.35rem; font-size: 1.1rem; }
+.steps p { margin: 0; color: var(--smoke); }
+
+/* ---------- policy pages + help ---------- */
+.help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.help-grid h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.policy h1 { font: 700 clamp(2.4rem, 6vw, 3.6rem)/1.05 var(--display); letter-spacing: -0.02em; margin: 2rem 0 0.5rem; }
+.policy h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+.policy .updated { color: var(--smoke); margin-bottom: 2rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--smoke); font-size: 0.95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+footer a { color: var(--smoke); }
+
+@media (max-width: 820px) {
+  .game-head, .help-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .bar nav { display: none; }
+}
+@media (max-width: 480px) {
+  .steps { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: 1fr 1fr; }
+  .shots img:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+  html { scroll-behavior: auto; }
+}
